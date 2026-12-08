@@ -5,13 +5,21 @@
 - Active model family: **V2.2**.
 - Coverage: USD, CNY, IDR, SGD, THB, JPY, KRW.
 - Inference runtime: NumPy + h5py; TensorFlow is not installed by the hosted application.
-- Data source: BNM / data.gov.my only.
+- Data source for MYR forecasts: BNM / data.gov.my only.
+
+## ForexAI V2.1 cross-pair research report
+
+ForexAI V2.1 is included as a separate, static **Global FX Research** screen. It reports completed H1 walk-forward evaluation results for EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF and NZD/USD.
+
+- It is not an MYR-per-currency model and does not use the BNM daily-rate target.
+- The Streamlit page reads compact CSV evaluation tables only; it does not load PyTorch checkpoints or connect to Dukascopy at runtime.
+- The results do not establish a reliable directional advantage. Pooled slope MAE is worse than the zero-slope baseline for all four horizons, and pooled R² is negative for all four horizons.
+- The three PyTorch fold checkpoints remain in the separately supplied research artifact ZIP and are not added to active deployment model paths.
+- V2.2 remains the active production model and its model/scaler/metadata files are unchanged.
 
 ## V2.4.1 candidate
 
-V2.4.1 is retained as a research candidate. The source audit corrected target alignment, improved the residual CNN training objective, added safe experiment directories, strengthened inference parity tests, and withheld final-test evaluation during training. However, model accuracy and superiority were not established by the smoke run or the uploaded reports.
-
-The uploaded V2.4 training-results archive contains final-test reports but not the trained model weights and matching scalers required by the application. Therefore, V2.4.1 is not active.
+V2.4.1 is retained as a research candidate. The source audit corrected target alignment, improved the residual CNN training objective, added safe experiment directories, strengthened inference parity tests, and withheld final-test evaluation during training. However, model accuracy and superiority were not established by the smoke run or the uploaded reports. V2.4.1 is not active.
 
 ## Promotion requirements
 

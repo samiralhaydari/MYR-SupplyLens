@@ -34,6 +34,7 @@ navigation = st.navigation({
     "Understand the forecast": [
         st.Page("pages/01_FX_Forecast_Centre.py", title="FX outlook", icon=":material/show_chart:"),
         st.Page("pages/05_Model_Insights.py", title="Model report card", icon=":material/fact_check:"),
+        st.Page("pages/06_Global_FX_Research.py", title="Global FX research", icon=":material/insights:"),
     ],
 })
 
