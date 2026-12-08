@@ -1,0 +1,116 @@
+{
+  "model_version": "forexai-multihorizon-v2.1-walkforward",
+  "architecture": "MultiHorizonTrendNet (CNN-BiGRU-attention)",
+  "pairs": [
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY",
+    "AUD/USD",
+    "USD/CAD",
+    "USD/CHF",
+    "NZD/USD"
+  ],
+  "features": [
+    "ret_1",
+    "ret_3",
+    "ret_6",
+    "ret_12",
+    "body_pct",
+    "upper_wick_pct",
+    "lower_wick_pct",
+    "ema_10_dist",
+    "ema_20_dist",
+    "ema_50_dist",
+    "ema_100_dist",
+    "ema_200_dist",
+    "rsi_14",
+    "macd_norm",
+    "macd_signal_norm",
+    "macd_hist_norm",
+    "stoch_k",
+    "stoch_d",
+    "atr_pct",
+    "bb_width",
+    "adx_14",
+    "cci_20",
+    "volume_zscore",
+    "rel_volume_24",
+    "volume_available",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "cross_mean_ret_1",
+    "cross_mean_ret_6",
+    "cross_volatility_24",
+    "corr_to_basket_24"
+  ],
+  "horizons": {
+    "D1_24_H1_BARS": 24,
+    "W1_120_H1_BARS": 120,
+    "M1_480_H1_BARS": 480,
+    "Q1_1440_H1_BARS": 1440
+  },
+  "target_names": [
+    "future_slope_total_bps",
+    "future_endpoint_return_bps",
+    "future_path_r2"
+  ],
+  "lookback_h1_bars": 512,
+  "data_first_utc": "2022-01-02 22:00:00+00:00",
+  "data_last_utc": "2026-11-30 23:00:00+00:00",
+  "walk_forward": [
+    {
+      "fold": "WF1",
+      "train_cutoff_utc": "2023-12-18 07:00:00+00:00",
+      "validation_cutoff_utc": "2024-06-14 19:00:00+00:00",
+      "test_start_utc": "2024-06-14 20:00:00+00:00",
+      "test_end_utc": "2025-03-12 18:00:00+00:00",
+      "test_origins": 3151
+    },
+    {
+      "fold": "WF2",
+      "train_cutoff_utc": "2024-09-12 13:00:00+00:00",
+      "validation_cutoff_utc": "2025-03-12 18:00:00+00:00",
+      "test_start_utc": "2025-03-12 19:00:00+00:00",
+      "test_end_utc": "2025-12-05 04:00:00+00:00",
+      "test_origins": 3152
+    },
+    {
+      "fold": "WF3",
+      "train_cutoff_utc": "2025-06-10 13:00:00+00:00",
+      "validation_cutoff_utc": "2025-12-05 04:00:00+00:00",
+      "test_start_utc": "2025-12-05 05:00:00+00:00",
+      "test_end_utc": "2026-11-30 23:00:00+00:00",
+      "test_origins": 4682
+    }
+  ],
+  "primary_evaluation": "Non-overlapping forecast origins within three disjoint chronological test folds",
+  "selected_neutral_bands_bps": {
+    "WF1": {
+      "daily": 0.0,
+      "weekly": 0.0,
+      "monthly": 0.0,
+      "quarterly": 0.0
+    },
+    "WF2": {
+      "daily": 0.0,
+      "weekly": 0.0,
+      "monthly": 0.0,
+      "quarterly": 0.0
+    },
+    "WF3": {
+      "daily": 0.0,
+      "weekly": 0.0,
+      "monthly": 0.0,
+      "quarterly": 0.0
+    }
+  },
+  "notes": [
+    "The page displays frozen evaluation metrics only.",
+    "No live inference, Dukascopy retrieval or trading execution occurs in the hosted app.",
+    "Dukascopy tick volume is a proxy, not centralized FX traded volume.",
+    "MAPE is omitted because targets may be zero or negative.",
+    "These major FX cross-pair targets are not BNM daily MYR-per-currency rates."
+  ]
+}

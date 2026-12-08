@@ -1,14 +1,25 @@
 {
   "project": "MYR SupplyLens",
-  "release": "streamlit-github-deployment-2026-11-15",
+  "release": "streamlit-github-deployment-2026-12-08-forexai-v2-1-research",
   "entrypoint": "app.py",
   "platform": "Streamlit Community Cloud",
   "python": "3.12",
   "active_model_version": "v2_2",
-  "priority_currencies": ["USD", "CNY", "IDR", "SGD", "THB", "JPY", "KRW"],
+  "priority_currencies": [
+    "USD",
+    "CNY",
+    "IDR",
+    "SGD",
+    "THB",
+    "JPY",
+    "KRW"
+  ],
   "inference": "NumPy LiteModel; TensorFlow excluded from hosted requirements",
-  "data_source": "Bank Negara Malaysia via data.gov.my",
+  "data_source": "Bank Negara Malaysia via data.gov.my for MYR forecasts",
   "dukascopy": false,
+  "forexai_v2_1_research_screen": true,
+  "forexai_v2_1_live_inference": false,
+  "forexai_v2_1_status": "final_static_cross_pair_research_report_not_promoted",
   "v2_4_1_status": "research_candidate_not_promoted",
   "training_on_host": false,
   "sqlite_persistence": "local_ephemeral_demo_storage"

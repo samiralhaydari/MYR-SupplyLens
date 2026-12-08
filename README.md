@@ -22,11 +22,12 @@ Streamlit installs the pinned packages from `requirements.txt`. The app loads it
 
 ## What is included
 
-- Six Streamlit screens: Overview, FX Outlook, Invoice Cost, Supplier Comparison, Product Margin, and Model Report Card.
+- Seven Streamlit screens: Overview, FX Outlook, Invoice Cost, Supplier Comparison, Product Margin, Model Report Card, and Global FX Research.
 - The preserved V2.2 seven-currency joint CNN-LSTM bundles for USD, CNY, IDR, SGD, THB, JPY, and KRW.
 - Historical V1, V2, and V2.1 model bundles retained as fallback artifacts.
 - Matching scalers, metadata, benchmark metrics, selection policies, and calibration files.
 - A public BNM daily-rate CSV snapshot for first launch. The app refreshes it from BNM and falls back to the bundled copy if refresh fails.
+- A separate, static ForexAI V2.1 research report covering seven major FX pairs and three walk-forward test folds. It does not run live inference or affect MYR forecasts.
 - V2.4.1 source, audit notes, training/evaluation scripts, and a separate candidate-export utility. Candidate exports do not activate themselves.
 
 ## Current model policy
@@ -36,10 +37,17 @@ Streamlit installs the pinned packages from `requirements.txt`. The app loads it
 | Active application model | V2.2 |
 | Active currency coverage | USD, CNY, IDR, SGD, THB, JPY, KRW |
 | V2.4.1 | Research candidate; not promoted |
+| ForexAI V2.1 | Static cross-pair research report; not a MYR forecast model |
 | Forecasting alternatives | Random walk, historical drift, recent drift, ARIMA |
 | Model inference | NumPy + h5py; no TensorFlow/GPU |
-| FX data source | BNM / data.gov.my only |
-| Dukascopy | Not used |
+| FX data source for MYR forecasts | BNM / data.gov.my only |
+| Dukascopy in hosted runtime | Not used |
+
+### ForexAI V2.1 research screen
+
+The **Global FX Research** screen presents the completed ForexAI V2.1 H1 walk-forward evaluation. It shows pooled results, fold stability, pair-level metrics, confidence intervals and experiment limitations. The ForexAI experiment uses Dukascopy H1 data for EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF and NZD/USD. These are not the same targets as the app's BNM daily MYR-per-currency rates.
+
+The screen is a frozen report only. It does not load the PyTorch checkpoints, connect to Dukascopy at runtime, replace V2.2, or feed signals into procurement calculations. The pooled results did not beat the zero-slope baseline on MAE at any horizon; they should not be presented as a proven trading edge. See [`research/FOREXAI_V2_1_RESULTS.md`](research/FOREXAI_V2_1_RESULTS.md).
 
 The V2.4.1 research results are recorded separately in [`research/V2_4_TRAINING_RESULTS.md`](research/V2_4_TRAINING_RESULTS.md). They are not merged into the active V2.2 report-card files.
 
@@ -105,6 +113,7 @@ The exporter requires a complete three-member model bundle, matching scalers and
 - [`docs/AUDIT_V2_4_1.md`](docs/AUDIT_V2_4_1.md) — V2.4.1 audit and validation record.
 - [`docs/V2_4_1_DEVELOPMENT_NOTES.md`](docs/V2_4_1_DEVELOPMENT_NOTES.md) — V2.4.1 architecture and research controls.
 - [`research/V2_4_TRAINING_RESULTS.md`](research/V2_4_TRAINING_RESULTS.md) — summary of the uploaded V2.4 training results.
+- [`research/FOREXAI_V2_1_RESULTS.md`](research/FOREXAI_V2_1_RESULTS.md) — final ForexAI V2.1 walk-forward results and limitations.
 
 ---
 
